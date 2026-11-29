@@ -14,7 +14,7 @@ export const portfolioData = {
     expectedGraduation: "2027",
     linkedin: "https://www.linkedin.com/in/harsh-balaji",
     // Replace with the Cloudflare address once the new Attrack is deployed (also in projects below).
-    attrackLive: "https://attrack-platform.vercel.app/",
+    attrackLive: "https://attrack-app.balajiharshw12.workers.dev/",
     
     aboutParagraphs: [
       "I work across the full R&D cycle — from formulating and testing new materials, to designing physical systems, to figuring out how either one actually gets built.",
@@ -133,7 +133,7 @@ export const portfolioData = {
       title: "Attrack — AI-assisted exam performance analytics",
       org: "Cloudflare Workers · D1 · R2 · Workers AI",
       period: "2025 – Present",
-      liveUrl: "https://attrack-platform.vercel.app/",
+      liveUrl: "https://attrack-app.balajiharshw12.workers.dev/",
       bullets: [
         "Built and deployed a platform that analyses how a test is taken, not just the score — per-question time, answer revisits, confidence vs. actual correctness, guess accuracy, skips, and mid-session disengagement.",
         "Detects attempt collapse after a run of hard questions, late-test fatigue and tab switches, and breaks marks lost down by topic and mistake type, driving a test → observe → hypothesise → experiment loop.",
