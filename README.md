@@ -1,41 +1,57 @@
-# Harsh Balaji · Portfolio (Cloudflare version)
+# Harsh Balaji · Portfolio
 
-React + Vite + Tailwind, served as static files from Cloudflare Workers. No server code.
+**Live:** https://portfolio.balajiharshw12.workers.dev
 
-## Try it on your laptop first
+My personal portfolio as a mechanical engineering student working on lightweight composites, aerospace materials and manufacturing strategy. Most portfolios list what someone did. This one lets you try it: the engineering decisions from my internships and projects are built in as small working tools you can play with.
+
+## What's on the site
+
+- **Research and publications:** a filed patent on a sustainable bio-composite, a review paper on lightweight polymer composites for defence and aerospace, and two book chapters.
+- **Experience:** procurement and manufacturing strategy at Hero MotoCorp, and research at DRDO.
+- **Projects:** Attrack (an exam-analytics web app) and the SAE go-kart braking system.
+- **Skills, education and certifications,** with a CV you can read in the page or download.
+
+## Interactive parts
+
+| Tool | Where it comes from | What you can do |
+|---|---|---|
+| **OEE calculator** | Hero MotoCorp internship | Change downtime, cycle time and scrap rate, and see overall equipment effectiveness update |
+| **Make-vs-buy matrix** | Hero MotoCorp internship | Weight cost, quality, lead time and capacity, and see which way the decision tips |
+| **Capacity break-even chart** | Hero MotoCorp internship | Compare in-house tooling and unit costs against outsourcing, and find the break-even volume |
+| **Part development flow** | Hero MotoCorp internship | Step through process flow, PFMEA, control plan and ISIR |
+| **Brake bias calculator** | SAE go-kart | Set weight distribution, target deceleration and tyre friction, and get the front/rear brake split |
+| **Go-kart hotspots** | SAE go-kart | Tap parts of the kart (brakes, chassis, steering) to see what was designed and built |
+| **Attrack demos** | Attrack | See a test timeline (time per question, confidence vs correctness), and two students with the same score but very different behaviour |
+
+## How it's built
+
+- **React 19, Vite and Tailwind CSS,** with all content kept in one data file (`src/data/portfolioData.js`), so updating the site doesn't mean touching components.
+- **Hosted on Cloudflare Workers** as static files, with security headers and long-term caching for built assets (`public/_headers`).
+- **Kept light:** images are WebP, and the go-kart photo went from 321 KB to 49 KB. The intro animation plays once per visit and is skipped for anyone who turns off animations.
+- **Link previews** for LinkedIn and WhatsApp, with a 1200×630 preview image.
+
+## Project layout
+
+```
+src/data/portfolioData.js     all text, links and numbers on the site
+src/components/               page sections (Hero, Research, Experience, Projects...)
+src/components/simulation/    the interactive tools
+public/                       CV, images, favicon, headers, robots.txt
+wrangler.jsonc                Cloudflare settings
+```
+
+## Running it
 
 ```bash
 npm install
-npm run dev        # opens the site with live reload
-npm run build      # must finish without errors before deploying
+npm run dev      # local preview with live reload
+npm run build    # production build into ./dist
 ```
 
-## Deploy
+It deploys automatically: Cloudflare Workers Builds watches this repo and runs `npm run build` then `npx wrangler deploy` on every push.
 
-```bash
-npx wrangler login     # skip if you're already logged in from Attrack
-npm run deploy         # builds, then uploads ./dist
-```
+## License
 
-It prints the live address, e.g. `https://portfolio.<your-name>.workers.dev`.
+© 2026 Harsh Balaji. All rights reserved.
 
-**Auto-deploy from GitHub (optional, replaces the old GitHub Pages workflow):** push this folder to a repo, then Cloudflare dashboard → Workers & Pages → portfolio → Settings → Build → connect the repo. Build command `npm run build`, deploy command `npx wrangler deploy`. The GitHub Pages workflow was removed from this copy so the two don't both deploy.
-
-**Custom domain:** Workers & Pages → portfolio → Settings → Domains & Routes.
-
-## After the first deploy
-
-1. In `index.html`, change `og:image` to the full address (`https://…/og-image.jpg`) so LinkedIn and WhatsApp show the preview picture.
-2. When the new Attrack is live, put its address in `src/data/portfolioData.js` (`attrackLive` and the Attrack project's `liveUrl`).
-3. Update the portfolio link on your CV and LinkedIn, then turn off GitHub Pages for the old repo.
-
-## What changed from the GitHub Pages version
-
-- Cloudflare config (`wrangler.jsonc`), security headers and long caching for built files (`public/_headers`), `robots.txt`, `npm run deploy`.
-- Go-kart image: PNG 321 KB → WebP 49 KB. New 1200×630 link-preview image (`og-image.jpg`).
-- Removed six unused space photos (about 4.1 MB) and two unused template icons. They're still in the original folder.
-- Intro rocket loader: about 1.4 s instead of 2.3 s, shown once per visit, and skipped for people who turn off animations.
-- Attrack entry rewritten for the Cloudflare rebuild; its "Visit live" button now reads the link from the data file.
-- `Harsh_Balaji_Resume.pdf` replaced with the CV from 20 Nov 2026.
-
-Optional clean-up: `canvas-confetti` is in package.json but not used anywhere. `npm uninstall canvas-confetti` removes it.
+You're welcome to read the code and learn from it. Please ask before reusing any part of it, and the content (text, CV, images) is not for reuse.
