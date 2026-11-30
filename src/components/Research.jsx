@@ -20,11 +20,11 @@ export default function Research() {
           </div>
         </Panel>
         {research.items.map((r, i) => (
-          <Panel as="article" key={r.title} className="p-7">
+          <Panel as="article" key={r.title} className="flex flex-col p-8">
             <div className="font-mono text-[13px] text-accent">[0{i + 2}]</div>
             <div className="mt-3.5 flex flex-wrap gap-2">{r.tags.map((t, j) => <Tag key={t} accent={j === 0}>{t}</Tag>)}</div>
-            <h3 className="mt-3.5 font-display text-[22px] font-semibold leading-[1.3]">{r.title}</h3>
-            <div className="mt-4 font-mono text-xs text-dim">{r.meta} · <a className="inline-flex min-h-touch items-center" href={r.link.href}>{r.link.label}</a></div>
+            <h3 className="mt-3.5 font-display text-[22px] font-semibold leading-[1.3] text-balance">{r.title}</h3>
+            <div className="mt-auto pt-5 font-mono text-xs text-dim">{r.meta}</div>
           </Panel>
         ))}
       </div>

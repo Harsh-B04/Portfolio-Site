@@ -5,7 +5,7 @@ const LINKS = [['#bench', 'Tools'], ['#research', 'Research'], ['#experience', '
 
 export default function Nav({ onOpenCv }) {
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-[rgba(5,7,13,.86)] backdrop-blur-[10px]">
+    <header className="sticky top-0 z-20 border-b border-line bg-[rgba(5,7,13,.96)]">
       <div className={`${pad} flex h-[68px] items-center justify-between gap-6`}>
         <a href="#top" className="flex min-h-touch items-center gap-3 text-fg no-underline hover:text-fg">
           <span aria-hidden="true" className="grid h-[34px] w-[34px] place-items-center border-[1.5px] border-accent font-mono text-xs font-semibold text-accent">{person.monogram}</span>

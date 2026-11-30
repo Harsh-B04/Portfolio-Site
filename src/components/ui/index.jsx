@@ -29,27 +29,46 @@ export const Tag = ({ accent, className = '', children }) => (
 export const Slider = ({ id, label, value, display, min, max, step, onChange }) => (
   <div>
     <div className="flex items-baseline justify-between gap-3">
-      <label htmlFor={id} className="text-[13px] text-muted">{label}</label>
-      <output htmlFor={id} className="font-mono text-sm font-semibold text-fg">{display ?? value}</output>
+      <label htmlFor={id} className="text-sm text-lead">{label}</label>
+      <output htmlFor={id} className="border border-line px-2 py-0.5 font-mono text-[13px] font-semibold tabular-nums text-fg">{display ?? value}</output>
     </div>
-    <input id={id} type="range" className="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(parseFloat(e.target.value))} />
+    <input id={id} type="range" className="range mt-1" min={min} max={max} step={step} value={value}
+      style={{ '--p': `${((value - min) / (max - min)) * 100}%` }} onChange={(e) => onChange(parseFloat(e.target.value))} />
   </div>
+);
+
+// Two-column tool layout: inputs on the left, results on the right. Stacks on narrow screens.
+export const ToolGrid = ({ className = '', children }) => (
+  <div className={`grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10 ${className}`}>{children}</div>
+);
+
+// Inputs column with a small heading.
+export const Inputs = ({ title = 'Inputs', className = '', children }) => (
+  <div className={`flex flex-col gap-5 ${className}`}>
+    <Label className="border-b border-line pb-2.5">{title}</Label>
+    {children}
+  </div>
+);
+
+// The results box: a faint inset panel so outputs read as one block.
+export const Readout = ({ className = '', children, ...rest }) => (
+  <div className={`border border-line bg-[rgba(150,172,214,.04)] p-7 max-[820px]:p-5 ${className}`} {...rest}>{children}</div>
 );
 
 // Horizontal bar with a label and value. pct is 0–100.
 export const Meter = ({ label, value, pct, tone = 'note' }) => (
   <div>
-    <div className="flex justify-between text-[13px] text-muted">
-      <span>{label}</span><span className="font-mono text-sm font-semibold text-fg">{value}</span>
+    <div className="flex justify-between text-sm text-lead">
+      <span>{label}</span><span className="font-mono text-sm font-semibold tabular-nums text-fg">{value}</span>
     </div>
-    <div className="relative mt-1.5 h-2 overflow-hidden bg-[rgba(150,172,214,.14)]">
-      <div className={`h-full ${tone === 'accent' ? 'bg-accent' : 'bg-note'}`} style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} />
+    <div className="relative mt-2 h-2.5 overflow-hidden bg-[rgba(150,172,214,.12)]">
+      <div className={`h-full transition-[width] duration-300 motion-reduce:transition-none ${tone === 'accent' ? 'bg-accent' : 'bg-note/80'}`} style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} />
     </div>
   </div>
 );
 
 export const BigNumber = ({ className = '', children }) => (
-  <div className={`font-display text-[64px] font-semibold leading-none tracking-[-.02em] max-[820px]:text-[46px] ${className}`}>{children}</div>
+  <div className={`font-display text-[64px] font-semibold leading-none tracking-[-.02em] tabular-nums max-[820px]:text-[46px] ${className}`}>{children}</div>
 );
 
 // Segmented choice button (part-development steps, Attrack students).

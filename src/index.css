@@ -47,5 +47,18 @@
   .label { @apply font-mono text-label uppercase text-dim; }
 
   /* Range sliders: a 44px touch area around a slim track */
-  .range { @apply block h-11 w-full cursor-pointer; accent-color: theme('colors.accent.DEFAULT'); }
+  .range {
+    @apply block h-11 w-full cursor-pointer appearance-none bg-transparent;
+    --fill: linear-gradient(to right, theme('colors.accent.DEFAULT') 0 var(--p, 50%), rgba(150, 172, 214, .2) var(--p, 50%) 100%);
+  }
+  .range::-webkit-slider-runnable-track { height: 4px; background: var(--fill); }
+  .range::-moz-range-track { height: 4px; background: var(--fill); }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -7px;
+    background: theme('colors.space'); border: 2px solid theme('colors.accent.DEFAULT'); border-radius: 0;
+    transition: transform .15s;
+  }
+  .range::-moz-range-thumb { width: 14px; height: 14px; background: theme('colors.space'); border: 2px solid theme('colors.accent.DEFAULT'); border-radius: 0; }
+  .range:hover::-webkit-slider-thumb, .range:focus-visible::-webkit-slider-thumb { transform: scale(1.15); background: theme('colors.accent.DEFAULT'); }
+  .range:focus-visible { outline-offset: 0; }
 }

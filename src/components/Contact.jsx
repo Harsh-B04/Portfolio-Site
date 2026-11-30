@@ -13,7 +13,8 @@ export default function Contact({ onOpenCv }) {
         <div className="flex flex-[0_1_320px] flex-col gap-2.5 max-[820px]:flex-[1_1_100%]">
           <a className={buttonClass('primary', 'justify-center normal-case tracking-normal')} href={`mailto:${person.email}`}>{person.email}</a>
           <a className={buttonClass('ghost', 'justify-center')} href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <button type="button" className={buttonClass('ghost', 'justify-center')} onClick={onOpenCv} aria-haspopup="dialog">Download CV (PDF)</button>
+          <a className={buttonClass('ghost', 'justify-center')} href={person.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a className={buttonClass('ghost', 'justify-center')} href={person.cvPath} download>Download CV (PDF)</a>
         </div>
       </Panel>
       <footer className="label mt-[72px] flex flex-wrap justify-between gap-3 border-t border-line pt-6">

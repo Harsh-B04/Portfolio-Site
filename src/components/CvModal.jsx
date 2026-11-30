@@ -12,8 +12,9 @@ export default function CvModal({ open, onClose }) {
           <h2 id="cv-title" className="label">CV · {person.name} · PDF</h2>
           <button type="button" className={buttonClass('ghost', '!min-h-touch px-3.5')} onClick={onClose} aria-label="Close CV">Close</button>
         </div>
-        <iframe src={`${person.cvPath}#view=FitH`} title={`${person.name} CV preview`} tabIndex={-1} className="h-[440px] max-h-[60vh] w-full border-0 bg-white" />
+        <iframe src={`${person.cvPath}#view=FitH`} title={`${person.name} CV preview`} tabIndex={-1} className="h-[70vh] w-full border-0 bg-white" />
         <div className="flex justify-end gap-2.5 border-t border-line px-[18px] py-4">
+          <a className={buttonClass('ghost')} href={person.cvPath} target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
           <a className={buttonClass('primary')} href={person.cvPath} download>Download PDF</a>
         </div>
       </div>

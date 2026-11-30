@@ -13,10 +13,13 @@ const Orbit = () => (
       <line x1="0" y1="260" x2="520" y2="260" strokeDasharray="10 4 2 4" />
       <line x1="260" y1="0" x2="260" y2="520" strokeDasharray="10 4 2 4" />
     </g>
-    <g className="motion-safe:animate-orbit" style={{ transformOrigin: '260px 260px' }}>
-      <circle cx="450" cy="260" r="5" fill="#F5A524" />
-      <circle cx="260" cy="10" r="3" fill="#7DD3FC" />
-    </g>
+  </svg>
+);
+const OrbitDots = () => (
+  <svg viewBox="0 0 520 520" width="620" height="620" aria-hidden="true"
+    className="pointer-events-none absolute -right-[150px] -top-[60px] opacity-55 will-change-transform motion-safe:animate-orbit max-[820px]:hidden">
+    <circle cx="450" cy="260" r="5" fill="#F5A524" />
+    <circle cx="260" cy="10" r="3" fill="#7DD3FC" />
   </svg>
 );
 
@@ -42,7 +45,7 @@ const RecordSheet = () => (
 export default function Hero({ onOpenCv }) {
   return (
     <section className={`${pad} relative pb-12 pt-24 max-[820px]:pb-12 max-[820px]:pt-14`} aria-labelledby="hero-name">
-      <Orbit />
+      <Orbit /><OrbitDots />
       <div className="relative flex flex-wrap items-end gap-[72px] max-[820px]:gap-12">
         <div className="min-w-0 flex-[1_1_560px]">
           <Label className="flex items-center gap-2.5 !text-accent">

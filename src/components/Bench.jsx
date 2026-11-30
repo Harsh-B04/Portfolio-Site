@@ -20,7 +20,7 @@ export default function Bench({ active, onSelect }) {
   };
 
   return (
-    <Section id="bench" number="01" label="Engineering bench" title="Seven tools. All of them work.">
+    <Section id="bench" number="01" label="Engineering bench" title="Six tools to try">
       <div className="flex flex-wrap items-start gap-10 max-[820px]:gap-6">
         <div role="tablist" aria-label="Tools" aria-orientation="vertical" onKeyDown={onKey}
           className="flex max-w-full flex-[1_1_240px] flex-col gap-2 max-[820px]:flex-row max-[820px]:flex-nowrap max-[820px]:overflow-x-auto max-[820px]:pb-2">

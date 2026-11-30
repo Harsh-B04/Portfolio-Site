@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { testScore } from '../../lib/calc.ts';
-import { Segment, Label } from '../ui/index.jsx';
+import { Segment, Label, Readout } from '../ui/index.jsx';
 
 const STUDENTS = {
   a: { name: 'Student A', tag: 'Profile 1', c: 32, w: 4, read: 'Accurate but slow. 14 questions never attempted.', fix: 'Advice: timed sectional drills. The marks are in the skipped questions.' },
@@ -18,10 +18,10 @@ export default function AttrackTool() {
           <Segment key={id} on={id === k} onClick={() => setK(id)} kicker={x.tag}>{x.name} · {testScore(x.c, x.w).score} / 100</Segment>
         ))}
       </div>
-      <div className="mt-7 flex flex-wrap gap-8" aria-live="polite">
+      <Readout className="mt-6 flex flex-wrap gap-8" aria-live="polite">
         <div className="flex-[1_1_320px]">
           <Label>50 questions · +2 correct · −0.5 wrong</Label>
-          <div className="mt-3 flex h-10 border border-line-strong" role="img" aria-label={`${s.c} correct, ${s.w} wrong, ${r.skipped} skipped`}>
+          <div className="mt-3 flex h-11 border border-line-strong" role="img" aria-label={`${s.c} correct, ${s.w} wrong, ${r.skipped} skipped`}>
             <div className="bg-note/75" style={{ width: `${s.c * 2}%` }} />
             <div className="bg-coral/70" style={{ width: `${s.w * 2}%` }} />
             <div className="flex-1 bg-[repeating-linear-gradient(45deg,transparent_0_6px,rgba(150,172,214,.18)_6px_7px)]" />
@@ -36,9 +36,9 @@ export default function AttrackTool() {
         <div className="flex-[1_1_260px]">
           <Label className="!text-note">Attrack's read</Label>
           <p className="mt-2.5 text-[17px]">{s.read}</p>
-          <p className="mt-2.5 text-muted">{s.fix}</p>
+          <p className="mt-3 border-l-2 border-accent pl-3 text-muted">{s.fix}</p>
         </div>
-      </div>
+      </Readout>
     </div>
   );
 }

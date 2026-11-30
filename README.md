@@ -2,7 +2,7 @@
 
 **Live:** https://portfolio.balajiharshw12.workers.dev
 
-My portfolio as a mechanical engineering student working on lightweight composites and manufacturing. Most portfolios list what someone did. This one puts seven working engineering calculators right below the introduction, built from my internship and project work, so you can try the decisions yourself.
+My portfolio as a mechanical engineering student working on lightweight composites and manufacturing. Most portfolios list what someone did. This one puts six working engineering tools right below the introduction, built from my internship and project work, so you can try the decisions yourself.
 
 ## The engineering bench
 
@@ -11,10 +11,9 @@ My portfolio as a mechanical engineering student working on lightweight composit
 | T-01 OEE calculator | Hero MotoCorp | Downtime, cycle time and scrap → availability × performance × quality, good parts per shift, biggest loss |
 | T-02 Make-vs-buy matrix | Hero MotoCorp | Weight cost, quality, lead time and capacity; see when the decision flips (illustrative scores) |
 | T-03 Capacity break-even | Hero MotoCorp | Tooling investment vs per-part cost; break-even volume and yearly saving on a live chart |
-| T-04 Part development flow | Hero MotoCorp | Process flow → PFMEA → control plan → ISIR, with each step's output and gate |
-| T-05 Brake bias calculator | SAE go-kart | Ideal front brake split from weight distribution, deceleration and tyre grip |
-| T-06 Go-kart walkthrough | SAE go-kart | Tap hotspots on the kart for steering, chassis and brakes |
-| T-07 Attrack demo | Attrack | Two students with the same score who need opposite advice |
+| T-04 Brake bias calculator | SAE go-kart | Ideal front brake split from weight distribution, deceleration and tyre grip |
+| T-05 Go-kart walkthrough | SAE go-kart | Tap hotspots on the kart for steering, chassis and brakes |
+| T-06 Attrack demo | Attrack | Two students with the same score who need opposite advice |
 
 ## How it's built
 
@@ -54,4 +53,3 @@ Cloudflare Workers Builds deploys every push to this repo (`npm run build`, then
 ## License
 
 © 2026 Harsh Balaji. All rights reserved. You're welcome to read the code and learn from it. Please ask before reusing any part of it. The content (text, CV, images) is not for reuse.
-

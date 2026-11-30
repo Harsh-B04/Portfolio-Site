@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { makeVsBuy, MAKE_SCORES, BUY_SCORES } from '../../lib/calc.ts';
-import { Slider, Meter, Label } from '../ui/index.jsx';
+import { Slider, Meter, Label, ToolGrid, Inputs, Readout } from '../ui/index.jsx';
 
 const CRITERIA = [['cost', 'Cost', 'Cost'], ['quality', 'Quality', 'Qual'], ['lead', 'Lead time', 'Lead'], ['capacity', 'Capacity', 'Cap']];
 
@@ -8,15 +8,20 @@ export default function MakeBuyTool() {
   const [w, setW] = useState({ cost: 40, quality: 30, lead: 15, capacity: 15 });
   const r = makeVsBuy(w);
   return (
-    <div className="flex flex-wrap gap-9">
-      <div className="flex flex-[1_1_260px] flex-col gap-3">
-        <Label>Criteria weights</Label>
+    <ToolGrid>
+      <Inputs title="How much each criterion matters">
         {CRITERIA.map(([k, name]) => (
           <Slider key={k} id={`mvb-${k}`} label={name} value={w[k]} min={0} max={100} step={5} onChange={(v) => setW({ ...w, [k]: v })} />
         ))}
-      </div>
-      <div className="flex-[1_1_300px]" aria-live="polite">
-        <div className="overflow-x-auto">
+      </Inputs>
+      <Readout aria-live="polite">
+        <Label>Decision</Label>
+        <div className="mt-2 font-display text-[34px] font-semibold leading-tight text-accent">{r.decision}</div>
+        <div className="mt-5 flex flex-col gap-4">
+          <Meter label="Weighted score · make" value={r.make.toFixed(2)} pct={r.make * 10} tone={r.winner === 'make' ? 'accent' : 'note'} />
+          <Meter label="Weighted score · buy" value={r.buy.toFixed(2)} pct={r.buy * 10} tone={r.winner === 'buy' ? 'accent' : 'note'} />
+        </div>
+        <div className="mt-7 overflow-x-auto border-t border-line pt-5">
           <table className="w-full border-collapse font-mono text-[13px]">
             <caption className="sr-only">Illustrative scores out of 10</caption>
             <thead>
@@ -35,14 +40,8 @@ export default function MakeBuyTool() {
             </tbody>
           </table>
         </div>
-        <div className="mt-6 flex flex-col gap-3.5">
-          <Meter label="Make" value={r.make.toFixed(2)} pct={r.make * 10} tone={r.winner === 'make' ? 'accent' : 'note'} />
-          <Meter label="Buy" value={r.buy.toFixed(2)} pct={r.buy * 10} tone={r.winner === 'buy' ? 'accent' : 'note'} />
-        </div>
-        <Label className="mt-6">Decision</Label>
-        <div className="mt-1.5 font-display text-[34px] font-semibold leading-tight text-accent">{r.decision}</div>
-        <Label className="mt-3">Illustrative scores</Label>
-      </div>
-    </div>
+        <Label className="mt-3">Scores are illustrative</Label>
+      </Readout>
+    </ToolGrid>
   );
 }
