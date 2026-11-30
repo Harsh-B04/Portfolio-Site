@@ -29,10 +29,14 @@ export default {
       keyframes: {
         orbit: { to: { transform: 'rotate(360deg)' } },
         blink: { '50%': { opacity: '.3' } },
+        launch: { '0%': { transform: 'translateY(0)' }, '100%': { transform: 'translateY(-100vh)' } },
+        exhaust: { '0%': { opacity: '0', transform: 'scale(1)' }, '50%': { opacity: '1', transform: 'scale(1.5)' }, '100%': { opacity: '0', transform: 'scale(2)' } },
       },
       animation: {
         orbit: 'orbit 60s linear infinite',
         blink: 'blink 2.2s ease-in-out infinite',
+        launch: 'launch 1s ease-in forwards',
+        exhaust: 'exhaust .5s ease-out infinite',
       },
     },
   },

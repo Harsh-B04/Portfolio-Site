@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { TOOLS, toolById } from '../data/tools.js';
 import Section from './layout/Section.jsx';
 import { Panel, Label } from './ui/index.jsx';
@@ -8,6 +8,10 @@ export default function Bench({ active, onSelect }) {
   const tabs = useRef({});
   const cur = toolById(active);
   const { Component } = cur;
+  const [copied, setCopied] = useState(false);
+  const copyLink = async () => {
+    try { await navigator.clipboard.writeText(window.location.href.split('#')[0]); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard blocked: ignore */ }
+  };
 
   const onKey = (e) => {
     const i = TOOLS.findIndex((t) => t.id === active);
@@ -23,14 +27,14 @@ export default function Bench({ active, onSelect }) {
     <Section id="bench" number="01" label="Engineering bench" title="Six tools to try">
       <div className="flex flex-wrap items-start gap-10 max-[820px]:gap-6">
         <div role="tablist" aria-label="Tools" aria-orientation="vertical" onKeyDown={onKey}
-          className="flex max-w-full flex-[1_1_240px] flex-col gap-2 max-[820px]:flex-row max-[820px]:flex-nowrap max-[820px]:overflow-x-auto max-[820px]:pb-2">
+          className="flex max-w-full flex-[1_1_240px] flex-col gap-2 max-[820px]:grid max-[820px]:grid-cols-2">
           {TOOLS.map((t) => {
             const on = t.id === active;
             return (
               <button key={t.id} ref={(el) => (tabs.current[t.id] = el)} type="button" role="tab" id={`tab-${t.id}`}
                 aria-selected={on} aria-controls="bench-panel" tabIndex={on ? 0 : -1} onClick={() => onSelect(t.id)}
-                className={`flex min-h-[54px] w-full items-center gap-3.5 border px-3.5 py-2.5 text-left text-sm font-medium transition-colors max-[820px]:w-auto max-[820px]:min-w-[210px] ${on ? 'border-accent/50 bg-accent/[.08] text-fg' : 'border-transparent text-muted hover:border-line hover:text-fg'}`}>
-                <span className={`font-mono text-[11px] font-medium tracking-[.06em] ${on ? 'text-accent' : 'text-dim'}`}>{t.code}</span>
+                className={`flex min-h-[54px] w-full items-center gap-3.5 border px-3.5 py-2.5 text-left text-sm font-medium transition-colors max-[820px]:gap-2 max-[820px]:px-3 max-[820px]:text-[13px] ${on ? 'border-accent/50 bg-accent/[.08] text-fg' : 'border-transparent text-muted hover:border-line hover:text-fg'}`}>
+                <span className={`shrink-0 whitespace-nowrap font-mono text-[11px] font-medium tracking-[.06em] ${on ? 'text-accent' : 'text-dim'}`}>{t.code}</span>
                 <span>{t.name}</span>
               </button>
             );
@@ -43,7 +47,10 @@ export default function Bench({ active, onSelect }) {
           <h3 className="mb-2.5 mt-3.5 font-display text-[30px] font-semibold leading-tight">{cur.name}</h3>
           <p className="mb-11 max-w-[560px] text-muted max-[820px]:mb-8">{cur.blurb}</p>
           <Component key={cur.id} />
-          <p className="label mt-10">From: {cur.source}</p>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+            <p className="label">From: {cur.source}</p>
+            <button type="button" onClick={copyLink} className="label min-h-touch px-1 hover:text-fg" aria-live="polite">{copied ? 'Link copied ✓' : 'Copy link to this tool'}</button>
+          </div>
         </Panel>
       </div>
     </Section>

@@ -1,9 +1,19 @@
+import { useEffect, useState } from 'react';
 import { person } from '../../data/site.js';
 import { pad } from './Section.jsx';
 
 const LINKS = [['#bench', 'Tools'], ['#research', 'Research'], ['#experience', 'Experience'], ['#projects', 'Projects'], ['#contact', 'Contact']];
 
 export default function Nav({ onOpenCv }) {
+  const [here, setHere] = useState('');
+  useEffect(() => {
+    const els = LINKS.map(([h]) => document.querySelector(h)).filter(Boolean);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.isIntersecting && setHere(`#${e.target.id}`));
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-[rgba(5,7,13,.96)]">
       <div className={`${pad} flex h-[68px] items-center justify-between gap-6`}>
@@ -13,7 +23,8 @@ export default function Nav({ onOpenCv }) {
         </a>
         <nav aria-label="Sections" className="flex gap-7 max-[820px]:hidden">
           {LINKS.map(([href, text]) => (
-            <a key={href} href={href} className="px-0.5 py-3 text-sm text-muted no-underline hover:text-fg">{text}</a>
+            <a key={href} href={href} aria-current={here === href ? 'true' : undefined}
+              className={`border-b px-0.5 py-3 text-sm no-underline hover:text-fg ${here === href ? 'border-accent text-fg' : 'border-transparent text-muted'}`}>{text}</a>
           ))}
         </nav>
         <button type="button" onClick={onOpenCv} aria-haspopup="dialog"
