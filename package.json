@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "deploy": "vite build && npx wrangler deploy"
+    "deploy": "vite build && npx wrangler deploy",
+    "test": "node --test --experimental-strip-types src/lib/calc.test.ts"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",

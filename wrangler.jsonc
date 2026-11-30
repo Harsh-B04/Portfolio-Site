@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   // Static site: Vite builds into ./dist and Cloudflare serves those files. No server code.
   "name": "portfolio",
-"workers_dev": true,
+  "workers_dev": true,
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./dist",
