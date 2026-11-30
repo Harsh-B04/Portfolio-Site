@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { person } from '../data/site.js';
 
 // Rocket intro from the old site: a short countdown, then the "rocket" launches off the top.
-// Plays once per browser session and never for people who turn animations off.
+// Plays on every page load, except for people who turn animations off.
 const shouldSkip = () => {
   try {
-    return sessionStorage.getItem('introSeen') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   } catch {
     return false;
   }
@@ -19,7 +19,6 @@ export default function Loader() {
 
   useEffect(() => {
     if (gone) return undefined;
-    try { sessionStorage.setItem('introSeen', '1'); } catch { /* private mode */ }
     const timers = [];
     const tick = setInterval(() => setCount((c) => {
       if (c <= 1) {
