@@ -4,7 +4,7 @@ export const person = {
   name: 'Harsh Balaji',
   monogram: 'HB',
   kicker: 'Materials & manufacturing · B.Tech Mechanical, Amity University',
-  intro: 'Lightweight composites for aerospace and automotive parts, and the manufacturing decisions that get them built.',
+  intro: 'I research composites and work on the manufacturing decisions that turn them into real parts.',
   open: 'Open to R&D roles',
   email: 'Balajiharshw12@gmail.com',
   linkedin: 'https://www.linkedin.com/in/harsh-balaji',
